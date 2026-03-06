@@ -1,35 +1,40 @@
+# VDBLite
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+ - [简体中文](./README.zh-CN.md)
+
+## Introduction
+
 This is just a light-weighted vector database, made by SQLite-vec.  
   
 It uses "paraphrase-multilingual-MiniLM-L12-v2" in ONNX format, int8, for embedding.  
-  
-This repo is for my own use.
+This model was originally trained by sentence-transformers, please Refer to the original source:  
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2  
+It is under Apache-2.0 Lisence.  
 
-Usage:  
-All outputs has #STDOUT# on both sides.  
+This stuff uses Sqlite-vec for managing vectors. See the original repo:  
+https://github.com/asg017/sqlite-vec  
+It is under MIT, Apache-2.0 Lisence.  
 
-Ready signal: {"signal": "ready"}  
-Exit signal: {"signal": "exit"}  
+## Install & Build  
 
-Input format:  
-{"func_name": "insert", "kwargs": {"text": ""}}  
-{"func_name": "insert_with_reduce", "kwargs": {"text": ""}}  
-{"func_name": "insert_with_reduce_without_repeat", "kwargs": {"text": ""}}  
-{"func_name": "search", "kwargs": {"text": "", "k": int, "threshold": 0.0}}  
-{"func_name": "get_size"}  
-{"func_name": "get_text_by_id", "kwargs": {"id": int}}  
-{"func_name": "get_id_by_text", "kwargs": {"text": ""}}  
-{"func_name": "delete", "kwargs": {"id": int}}  
-{"func_name": "update", "kwargs": {"id": int, "text": ""}}  
-{"func_name": "maintain"} *This signal must be sent every 30 seconds, otherwise the process will end*  
-{"func_name": "stop"}  
+### Step 1: Requirements
 
-Output format:  
-{"func_name": "search", "result": [{"content": "", "similarity": float, "id": int}]}  
-{"func_name": "get_size", "result": int}  
-{"func_name": "get_text_by_id", "result": "content"}  
-{"func_name": "get_id_by_text", "result": id}  
-{"func_name": "delete", "result": "ok"}  
-{"func_name": "update", "result": "ok"}  
-{"func_name": "maintain", "result": "ok"}  
+```cmd
+pip install -r requirements.txt
+```
 
-Error format: {"status": "error", "info": str}  
+Try not to use python version lower than 3.8 or higher than 3.13.
+
+### Step 2: Build
+
+```cmd
+nuitka --onefile --include-data-files=vec0.dll=vec0.dll --nofollow-import-to=tensorflow --nofollow-import-to=torch --nofollow-import-to=torchvision --nofollow-import-to=torchaudio --nofollow-import-to=onnxruntime-extensions --nofollow-import-to=onnxruntime.tools --nofollow-import-to=onnxruntime.training --nofollow-import-to=onnx --nofollow-import-to=tensorboard --nofollow-import-to=tensorboardX --nofollow-import-to=jax --nofollow-import-to=paddlepaddle --nofollow-import-to=mxnet --nofollow-import-to=sklearn --nofollow-import-to=scipy --nofollow-import-to=matplotlib --nofollow-import-to=seaborn --nofollow-import-to=pandas --nofollow-import-to=openpyxl --nofollow-import-to=xlrd --nofollow-import-to=IPython --nofollow-import-to=notebook --nofollow-import-to=test --nofollow-import-to=unittest --nofollow-import-to=pytest --nofollow-import-to=setuptools --nofollow-import-to=pip --nofollow-import-to=wheel --nofollow-import-to=pkg_resources ltm_server.py
+```
+
+Yeah. Such a long command. This should give you the one file built version.  
+
+## How To Use
+
+- [See here](./HowToUse.md)
