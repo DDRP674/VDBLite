@@ -37,8 +37,10 @@ threading.Thread(target=output_thread, daemon=True).start()
 def maintain_thread():
     while True:
         with lock:
-            process.stdin.write(stdin_input({"func_name": "maintain", "kwargs": {}})) 
-            process.stdin.flush()
+            try:
+                process.stdin.write(stdin_input({"func_name": "maintain", "kwargs": {}})) 
+                process.stdin.flush()
+            except: break
             output = output_queue.get()
             print(output)
         time.sleep(5)
@@ -62,7 +64,7 @@ for i in range(N):
     process.stdin.write(stdin_input({"func_name": "insert_with_reduce_without_repeat", "kwargs": {"text": str(uuid.uuid4())}})) 
     process.stdin.flush()
     output = output_queue.get()
-    if output: print(f"Server Output: {output}")
+    # if output: print(f"Server Output: {output}")
 
 print(f"Time of insertion of {N} vectors: {time.time()-start}")
 
